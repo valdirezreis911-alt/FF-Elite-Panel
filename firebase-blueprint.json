@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User profile information including Free Fire specific data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "ffName": { "type": "string", "description": "Free Fire In-game Name" },
+        "level": { "type": "number", "description": "Player Level" },
+        "rank": { "type": "string", "description": "Current Rank" },
+        "isBanned": { "type": "boolean", "description": "Whether the user is banned" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "ffName"]
+    },
+    "messages": {
+      "title": "Chat Message",
+      "description": "Real-time chat message",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Sender UID" },
+        "ffName": { "type": "string", "description": "Sender FF Name" },
+        "text": { "type": "string", "description": "Message content" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ffName", "text", "createdAt"]
+    },
+    "posts": {
+      "title": "Game Post",
+      "description": "User shared game photo/match",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Author UID" },
+        "ffName": { "type": "string", "description": "Author FF Name" },
+        "imageUrl": { "type": "string", "description": "URL of the shared image" },
+        "caption": { "type": "string", "description": "Post caption" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ffName", "imageUrl", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profile document"
+    },
+    "/messages/{messageId}": {
+      "schema": "messages",
+      "description": "Chat message document"
+    },
+    "/posts/{postId}": {
+      "schema": "posts",
+      "description": "Shared game post"
+    }
+  }
+}
